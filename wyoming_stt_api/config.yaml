@@ -1,4 +1,4 @@
-version: "2.0.0"
+version: "2.1.0"
 slug: "stt"
 name: "Speech-to-text API"
 description: "Speech-to-text via an external API"
@@ -14,4 +14,8 @@ options:
   max_audio_duration_s: 10
 schema:
   openai_api_key: str
+  # gpt-4o-transcribe-diarize is excluded: it requires response_format
+  # "diarized_json" and the client requests "text".
+  openai_model: list(gpt-transcribe|gpt-4o-transcribe|gpt-4o-mini-transcribe|whisper-1)?
+  openai_language: str?
   max_audio_duration_s: int

@@ -23,3 +23,12 @@ Before following the setup instructions, ensure that you have these set up:
 5. Go to "Settings > Voice assistants" and select your local voice assistant. Change the "Speech-to-text" method to "Speech-to-text API".
 
 https://github.com/user-attachments/assets/f9b5cb30-790f-47a1-9c01-67a499462395
+
+## Configuration
+
+| Option | Description |
+| --- | --- |
+| `openai_api_key` | API key from the OpenAI developer platform. |
+| `openai_model` | Transcription model. Leave empty to use the packaged default. See the [OpenAI model list](https://developers.openai.com/api/docs/models) for what each one does. |
+| `openai_language` | Fallback transcription language as an ISO 639-1 code, e.g. `en`. Leave empty to auto-detect. Home Assistant sends the language per request, so this applies only to clients that do not. |
+| `max_audio_duration_s` | Longest utterance sent for transcription, in seconds. |
