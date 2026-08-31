@@ -10,12 +10,18 @@ init: false
 ports:
   10300/tcp: 10300
 options:
+  stt_provider: null
   openai_api_key: null
+  openrouter_api_key: null
   max_audio_duration_s: 10
 schema:
-  openai_api_key: str
+  stt_provider: list(openai|openrouter)?
+  openai_api_key: password?
   # gpt-4o-transcribe-diarize is excluded: it requires response_format
   # "diarized_json" and the client requests "text".
   openai_model: list(gpt-transcribe|gpt-4o-transcribe|gpt-4o-mini-transcribe|whisper-1)?
   openai_language: str?
+  openrouter_api_key: password?
+  openrouter_model: list(openai/whisper-large-v3-turbo|openai/whisper-large-v3|openai/whisper-1|openai/gpt-4o-transcribe|openai/gpt-4o-mini-transcribe|mistralai/voxtral-mini-transcribe|google/chirp-3|deepgram/nova-3)?
+  openrouter_language: str?
   max_audio_duration_s: int
